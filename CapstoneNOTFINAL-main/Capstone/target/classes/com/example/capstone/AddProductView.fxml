@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.capstone.controller.AddProductController"
+      style="-fx-background-color: #FFFFFF; -fx-padding: 28; -fx-min-width: 460;">
+
+    <VBox spacing="4">
+        <Label text="Product"
+               style="-fx-font-family: 'Segoe UI'; -fx-font-size: 24;
+                      -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+        <Label text="Add or edit inventory details."
+               style="-fx-font-family: 'Segoe UI'; -fx-font-size: 13;
+                      -fx-text-fill: #6F776F;"/>
+    </VBox>
+
+    <VBox spacing="8">
+        <Label text="Product Name" style="-fx-text-fill: #4D5A54;"/>
+        <TextField fx:id="nameField" promptText="e.g. Wireless Headphones"/>
+    </VBox>
+
+    <VBox spacing="8">
+        <Label text="Description" style="-fx-text-fill: #4D5A54;"/>
+        <TextField fx:id="descField" promptText="Short product description"/>
+    </VBox>
+
+    <GridPane hgap="12">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+
+        <VBox spacing="8" GridPane.columnIndex="0">
+            <Label text="Category" style="-fx-text-fill: #4D5A54;"/>
+            <ComboBox fx:id="categoryCombo" maxWidth="Infinity" promptText="Select category"/>
+        </VBox>
+
+        <VBox spacing="8" GridPane.columnIndex="1">
+            <Label text="Supplier" style="-fx-text-fill: #4D5A54;"/>
+            <ComboBox fx:id="supplierCombo" maxWidth="Infinity" promptText="Select supplier"/>
+        </VBox>
+    </GridPane>
+
+    <GridPane hgap="12">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="34"/>
+            <ColumnConstraints percentWidth="33"/>
+            <ColumnConstraints percentWidth="33"/>
+        </columnConstraints>
+
+        <VBox spacing="8" GridPane.columnIndex="0">
+            <Label text="Price (PHP)" style="-fx-text-fill: #4D5A54;"/>
+            <TextField fx:id="priceField" promptText="0.00"/>
+        </VBox>
+
+        <VBox spacing="8" GridPane.columnIndex="1">
+            <Label text="Quantity" style="-fx-text-fill: #4D5A54;"/>
+            <TextField fx:id="quantityField" promptText="0"/>
+        </VBox>
+
+        <VBox spacing="8" GridPane.columnIndex="2">
+            <Label text="Low Stock Alert" style="-fx-text-fill: #4D5A54;"/>
+            <TextField fx:id="thresholdField" promptText="10"/>
+        </VBox>
+    </GridPane>
+
+    <HBox spacing="10">
+        <HBox.margin><Insets top="8"/></HBox.margin>
+        <Button text="Save product" onAction="#onSave"
+                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                style="-fx-background-color: #2F6F5E; -fx-background-radius: 6;
+                       -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;"/>
+        <Button text="Cancel" onAction="#onCancel"
+                style="-fx-background-color: #EAE4DA; -fx-background-radius: 6;
+                       -fx-text-fill: #24312D; -fx-padding: 10 18;"/>
+    </HBox>
+</VBox>

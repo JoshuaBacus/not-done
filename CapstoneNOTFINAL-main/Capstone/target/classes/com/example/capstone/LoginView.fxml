@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.capstone.controller.LoginController"
+            style="-fx-background-color: #F6F4EF;">
+    <center>
+        <HBox alignment="CENTER" spacing="26" style="-fx-padding: 42;">
+            <VBox spacing="14" prefWidth="360"
+                  style="-fx-background-color: #FFFFFF; -fx-background-radius: 8;
+                         -fx-border-color: #D8D2C8; -fx-border-radius: 8; -fx-padding: 28;">
+                <Label text="CoreStock"
+                       style="-fx-font-family: 'Segoe UI'; -fx-font-size: 28;
+                              -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+                <Label text="Sign in"
+                       style="-fx-font-family: 'Segoe UI'; -fx-font-size: 16;
+                              -fx-text-fill: #65706A;"/>
+
+                <VBox spacing="8">
+                    <Label text="Username" style="-fx-text-fill: #4D5A54;"/>
+                    <TextField fx:id="usernameField" promptText="admin"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Password" style="-fx-text-fill: #4D5A54;"/>
+                    <PasswordField fx:id="passwordField" promptText="Password" onAction="#onLogin"/>
+                </VBox>
+
+                <Button text="Login" onAction="#onLogin" maxWidth="Infinity"
+                        style="-fx-background-color: #2F6F5E; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-padding: 11; -fx-background-radius: 6;"/>
+            </VBox>
+
+            <VBox spacing="14" prefWidth="360"
+                  style="-fx-background-color: #FFFFFF; -fx-background-radius: 8;
+                         -fx-border-color: #D8D2C8; -fx-border-radius: 8; -fx-padding: 28;">
+                <Label text="Create Account"
+                       style="-fx-font-family: 'Segoe UI'; -fx-font-size: 22;
+                              -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+                <Label text="Use staff for daily inventory work, admin for full access."
+                       wrapText="true"
+                       style="-fx-font-family: 'Segoe UI'; -fx-font-size: 13;
+                              -fx-text-fill: #65706A;"/>
+
+                <VBox spacing="8">
+                    <Label text="Full name" style="-fx-text-fill: #4D5A54;"/>
+                    <TextField fx:id="fullNameField" promptText="Full name"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Username" style="-fx-text-fill: #4D5A54;"/>
+                    <TextField fx:id="newUsernameField" promptText="New username"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Password" style="-fx-text-fill: #4D5A54;"/>
+                    <PasswordField fx:id="newPasswordField" promptText="New password"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Role" style="-fx-text-fill: #4D5A54;"/>
+                    <ComboBox fx:id="roleCombo" maxWidth="Infinity"/>
+                </VBox>
+
+                <Button text="Create account" onAction="#onCreateAccount" maxWidth="Infinity"
+                        style="-fx-background-color: #E5A84B; -fx-text-fill: #21170A;
+                               -fx-font-weight: bold; -fx-padding: 11; -fx-background-radius: 6;"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

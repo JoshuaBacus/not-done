@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.capstone.controller.MainController"
+            style="-fx-background-color: #F6F4EF;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-background-color: #FFFFFF; -fx-padding: 14 22;
+                     -fx-border-color: #D8D2C8; -fx-border-width: 0 0 1 0;">
+            <Label text="CoreStock"
+                   style="-fx-font-family: 'Segoe UI'; -fx-font-size: 20;
+                          -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="currentUserLabel" text="User"
+                   style="-fx-text-fill: #5B665F; -fx-font-size: 13;"/>
+            <Button text="Logout" onAction="#onLogout"
+                    style="-fx-background-color: #EAE4DA; -fx-text-fill: #24312D;
+                           -fx-background-radius: 6; -fx-padding: 8 14;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="5"
+              style="-fx-background-color: #FFFFFF; -fx-padding: 18 12;
+                     -fx-min-width: 170; -fx-border-color: #D8D2C8;
+                     -fx-border-width: 0 1 0 0;">
+            <Label text="MENU" style="-fx-text-fill: #8A8175; -fx-font-size: 11; -fx-padding: 0 8 8 8;"/>
+            <Button fx:id="navProducts" text="Products" maxWidth="Infinity" onAction="#showProducts"/>
+            <Button fx:id="navCategories" text="Categories" maxWidth="Infinity" onAction="#showCategories"/>
+            <Button fx:id="navSuppliers" text="Suppliers" maxWidth="Infinity" onAction="#showSuppliers"/>
+            <Button fx:id="navSales" text="Sales" maxWidth="Infinity" onAction="#showSales"/>
+            <Button fx:id="navLogs" text="Inventory Logs" maxWidth="Infinity" onAction="#showLogs"/>
+            <Button fx:id="navUsers" text="Users" maxWidth="Infinity" onAction="#showUsers"/>
+            <Button fx:id="navProfile" text="Edit Profile" maxWidth="Infinity" onAction="#showProfile"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane style="-fx-padding: 24;">
+
+            <VBox fx:id="productsPane" spacing="14">
+                <HBox alignment="CENTER_LEFT">
+                    <VBox spacing="2">
+                        <Label text="Products" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+                        <Label text="Search, filter, add, edit, and adjust stock." style="-fx-text-fill: #6F776F;"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 14; -fx-border-color: #D8D2C8; -fx-border-radius: 8;">
+                        <Label text="TOTAL SKUs" style="-fx-text-fill: #8A8175; -fx-font-size: 11;"/>
+                        <Label fx:id="statSkuLabel" text="0" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+                    </VBox>
+                    <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 14; -fx-border-color: #D8D2C8; -fx-border-radius: 8;">
+                        <Label text="TOTAL VALUE" style="-fx-text-fill: #8A8175; -fx-font-size: 11;"/>
+                        <Label fx:id="statValueLabel" text="PHP 0.00" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #2F6F5E;"/>
+                    </VBox>
+                    <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 14; -fx-border-color: #D8D2C8; -fx-border-radius: 8;">
+                        <Label text="LOW STOCK" style="-fx-text-fill: #8A8175; -fx-font-size: 11;"/>
+                        <Label fx:id="statLowLabel" text="0" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #B45F06;"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchField" promptText="Search products" prefWidth="220"/>
+                    <ComboBox fx:id="categoryFilter" promptText="Category" prefWidth="160"/>
+                    <ComboBox fx:id="supplierFilter" promptText="Supplier" prefWidth="160"/>
+                    <ComboBox fx:id="stockFilter" prefWidth="135"/>
+                    <Button text="Clear" onAction="#onClearProductFilters"/>
+                </HBox>
+
+                <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="idColumn" text="ID" prefWidth="55"/>
+                        <TableColumn fx:id="nameColumn" text="Name" prefWidth="210"/>
+                        <TableColumn fx:id="categoryColumn" text="Category" prefWidth="135"/>
+                        <TableColumn fx:id="supplierColumn" text="Supplier" prefWidth="135"/>
+                        <TableColumn fx:id="priceColumn" text="Price" prefWidth="95"/>
+                        <TableColumn fx:id="qtyColumn" text="Qty" prefWidth="70"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Button text="+ Add" onAction="#onAddProduct" style="-fx-background-color: #2F6F5E; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button text="Edit" onAction="#onEditProduct"/>
+                    <Label fx:id="selectedStockLabel" text="Selected Stock: --" style="-fx-text-fill: #5B665F;"/>
+                    <Button text="-" onAction="#onDecreaseStock"/>
+                    <Button text="+" onAction="#onIncreaseStock"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="deleteProductButton" text="Delete" onAction="#onDeleteProduct" style="-fx-text-fill: #A43D2E;"/>
+                </HBox>
+            </VBox>
+
+            <VBox fx:id="categoriesPane" spacing="14" visible="false" managed="false">
+                <Label text="Categories" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+                <TableView fx:id="categoryTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="catIdColumn" text="ID" prefWidth="70"/>
+                        <TableColumn fx:id="catNameColumn" text="Name" prefWidth="220"/>
+                        <TableColumn fx:id="catDescColumn" text="Description" prefWidth="480"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="8">
+                    <Button text="+ Add" onAction="#onAddCategory" style="-fx-background-color: #2F6F5E; -fx-text-fill: white;"/>
+                    <Button text="Edit" onAction="#onEditCategory"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="deleteCategoryButton" text="Delete" onAction="#onDeleteCategory" style="-fx-text-fill: #A43D2E;"/>
+                </HBox>
+            </VBox>
+
+            <VBox fx:id="suppliersPane" spacing="14" visible="false" managed="false">
+                <Label text="Suppliers" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+                <TableView fx:id="supplierTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="supIdColumn" text="ID" prefWidth="55"/>
+                        <TableColumn fx:id="supNameColumn" text="Name" prefWidth="180"/>
+                        <TableColumn fx:id="supContactColumn" text="Contact" prefWidth="160"/>
+                        <TableColumn fx:id="supPhoneColumn" text="Phone" prefWidth="130"/>
+                        <TableColumn fx:id="supEmailColumn" text="Email" prefWidth="220"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="8">
+                    <Button text="+ Add" onAction="#onAddSupplier" style="-fx-background-color: #2F6F5E; -fx-text-fill: white;"/>
+                    <Button text="Edit" onAction="#onEditSupplier"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="deleteSupplierButton" text="Delete" onAction="#onDeleteSupplier" style="-fx-text-fill: #A43D2E;"/>
+                </HBox>
+            </VBox>
+
+            <VBox fx:id="salesPane" spacing="14" visible="false" managed="false">
+                <Label text="Sales" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="saleProductCombo" promptText="Product" prefWidth="260"/>
+                    <TextField fx:id="saleQuantityField" promptText="Quantity sold" prefWidth="130"/>
+                    <TextField fx:id="saleNoteField" promptText="Note" prefWidth="220"/>
+                    <Button text="Record sale" onAction="#onRecordSale" style="-fx-background-color: #2F6F5E; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+                <TableView fx:id="salesTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="saleIdColumn" text="Sale ID" prefWidth="75"/>
+                        <TableColumn fx:id="saleDateColumn" text="Date" prefWidth="165"/>
+                        <TableColumn fx:id="saleUserColumn" text="Staff/Admin" prefWidth="150"/>
+                        <TableColumn fx:id="saleProductColumn" text="Product" prefWidth="210"/>
+                        <TableColumn fx:id="saleQtyColumn" text="Qty" prefWidth="70"/>
+                        <TableColumn fx:id="salePriceColumn" text="Unit Price" prefWidth="100"/>
+                        <TableColumn fx:id="saleSubtotalColumn" text="Subtotal" prefWidth="110"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox fx:id="logsPane" spacing="14" visible="false" managed="false">
+                <Label text="Inventory Logs" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+                <TableView fx:id="logTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="logIdColumn" text="Log ID" prefWidth="70"/>
+                        <TableColumn fx:id="logProductColumn" text="Product" prefWidth="180"/>
+                        <TableColumn fx:id="logUserColumn" text="User" prefWidth="140"/>
+                        <TableColumn fx:id="logTypeColumn" text="Type" prefWidth="90"/>
+                        <TableColumn fx:id="logBeforeColumn" text="Before" prefWidth="75"/>
+                        <TableColumn fx:id="logChangeColumn" text="Change" prefWidth="75"/>
+                        <TableColumn fx:id="logAfterColumn" text="After" prefWidth="75"/>
+                        <TableColumn fx:id="logNoteColumn" text="Note" prefWidth="170"/>
+                        <TableColumn fx:id="logDateColumn" text="Logged At" prefWidth="165"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox fx:id="usersPane" spacing="14" visible="false" managed="false">
+                <Label text="Users" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+                <TableView fx:id="userTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="userIdColumn" text="ID" prefWidth="70"/>
+                        <TableColumn fx:id="userFullNameColumn" text="Full Name" prefWidth="220"/>
+                        <TableColumn fx:id="userNameColumn" text="Username" prefWidth="180"/>
+                        <TableColumn fx:id="userRoleColumn" text="Role" prefWidth="120"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="8">
+                    <Button text="+ Add User" onAction="#onAddUser" style="-fx-background-color: #2F6F5E; -fx-text-fill: white;"/>
+                    <Button text="Edit" onAction="#onEditUser"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Deactivate" onAction="#onDeleteUser" style="-fx-text-fill: #A43D2E;"/>
+                </HBox>
+            </VBox>
+
+            <VBox fx:id="profilePane" spacing="14" visible="false" managed="false" maxWidth="430" alignment="TOP_LEFT">
+                <Label text="Edit Profile" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #24312D;"/>
+                <Label text="Full Name" style="-fx-text-fill: #5B665F;"/>
+                <TextField fx:id="profileNameField"/>
+                <Label text="Username" style="-fx-text-fill: #5B665F;"/>
+                <TextField fx:id="profileUsernameField"/>
+                <Label text="New Password" style="-fx-text-fill: #5B665F;"/>
+                <PasswordField fx:id="profilePasswordField" promptText="Leave blank to keep current password"/>
+                <Button text="Save profile" onAction="#onSaveProfile" maxWidth="Infinity"
+                        style="-fx-background-color: #2F6F5E; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;"/>
+            </VBox>
+
+        </StackPane>
+    </center>
+</BorderPane>
